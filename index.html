@@ -247,6 +247,7 @@
     }
 
     .marquee {
+      width: 100%;
       overflow: hidden;
       border-top: 1px solid #29292d;
       border-bottom: 1px solid #29292d;
@@ -260,7 +261,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 26s linear infinite;
+      animation: marquee 28s linear infinite;
       will-change: transform;
     }
 
@@ -1107,8 +1108,8 @@
     <!-- MARQUEE -->
     <div class="marquee">
       <div class="marquee-track">
-        <span class="marquee-group">PLAY · CREATE · REPEAT · PLAY · CREATE · REPEAT · PLAY · CREATE · REPEAT · PLAY · CREATE · REPEAT · </span>
-        <span class="marquee-group" aria-hidden="true">PLAY · CREATE · REPEAT · PLAY · CREATE · REPEAT · PLAY · CREATE · REPEAT · PLAY · CREATE · REPEAT · </span>
+        <span class="marquee-group" id="marquee-group-1"></span>
+        <span class="marquee-group" id="marquee-group-2" aria-hidden="true"></span>
       </div>
     </div>
 
@@ -1347,6 +1348,11 @@
     /* =========================================================================
        RENDER LOGIC
        ========================================================================= */
+    const marqueePhrase = "PLAY · CREATE · REPEAT · ";
+    const repeatedMarquee = marqueePhrase.repeat(12);
+    document.getElementById("marquee-group-1").textContent = repeatedMarquee;
+    document.getElementById("marquee-group-2").textContent = repeatedMarquee;
+
     const arrowSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>`;
     const gamepadSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>`;
 
