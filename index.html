@@ -261,13 +261,13 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 48s linear infinite;
+      animation: marquee 65s linear infinite;
       will-change: transform;
     }
 
     .marquee-group {
       flex-shrink: 0;
-      white-space: nowrap;
+      white-space: pre;
     }
 
     @keyframes marquee {
@@ -1107,7 +1107,7 @@
 
     <!-- MARQUEE -->
     <div class="marquee">
-      <div class="marquee-track">
+      <div class="marquee-track" id="marquee-track">
         <span class="marquee-group" id="marquee-group-1"></span>
         <span class="marquee-group" id="marquee-group-2" aria-hidden="true"></span>
       </div>
@@ -1349,9 +1349,25 @@
        RENDER LOGIC
        ========================================================================= */
     const marqueePhrase = "PLAY · CREATE · REPEAT · ";
-    const repeatedMarquee = marqueePhrase.repeat(4);
-    document.getElementById("marquee-group-1").textContent = repeatedMarquee;
-    document.getElementById("marquee-group-2").textContent = repeatedMarquee;
+    const group1 = document.getElementById("marquee-group-1");
+    const group2 = document.getElementById("marquee-group-2");
+    const marqueeTrack = document.getElementById("marquee-track");
+
+    function updateMarquee() {
+      const minGroupWidth = Math.max(window.innerWidth * 1.5, 2400);
+      let count = 6;
+      group1.textContent = marqueePhrase.repeat(count);
+      while (group1.offsetWidth < minGroupWidth && count < 40) {
+        count += 2;
+        group1.textContent = marqueePhrase.repeat(count);
+      }
+      group2.textContent = group1.textContent;
+      const speedPxPerSec = 38;
+      marqueeTrack.style.animationDuration = `${(group1.offsetWidth / speedPxPerSec).toFixed(2)}s`;
+    }
+
+    updateMarquee();
+    window.addEventListener("resize", updateMarquee);
 
     const arrowSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>`;
     const gamepadSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>`;
