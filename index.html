@@ -261,7 +261,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 65s linear infinite;
+      animation: marquee 140s linear infinite;
       will-change: transform;
     }
 
@@ -1362,7 +1362,7 @@
         group1.textContent = marqueePhrase.repeat(count);
       }
       group2.textContent = group1.textContent;
-      const speedPxPerSec = 38;
+      const speedPxPerSec = 18;
       marqueeTrack.style.animationDuration = `${(group1.offsetWidth / speedPxPerSec).toFixed(2)}s`;
     }
 
